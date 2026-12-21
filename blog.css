@@ -21,3 +21,4 @@
 .fontes{margin-top:44px;border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:1rem}.fontes h2{font:700 1.05rem "Work Sans",Arial,sans-serif;letter-spacing:0;margin:0 0 10px}.fontes ul{padding-left:20px;margin:0 0 14px}.fontes a{text-decoration:underline;overflow-wrap:anywhere}
 .zap.espera{visibility:hidden}
 @media(max-width:800px){.b-lista,.faixas,.lados,.motivos{grid-template-columns:1fr}.b-lista a:first-child{grid-template-columns:1fr}.b-lista a:first-child .tx{padding:26px 28px 28px}.b-lista a:first-child .capa b{left:24px;bottom:18px}.foto{border-radius:16px}.f1{border-radius:18px 18px 0 0}.f3{border-radius:0 0 18px 18px}.b-topo{padding:44px 0 30px}.res{padding:22px}.barras div{grid-template-columns:44px 1fr 92px}}
+.txt table.t3 th,.txt table.t3 td{width:auto;white-space:nowrap}.txt table.t3 th:first-child,.txt table.t3 td:first-child{white-space:normal}
