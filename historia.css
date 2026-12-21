@@ -1,0 +1,14 @@
+/* Nossa História */
+.h-topo{padding:60px 0 72px}.h-topo h1{max-width:920px}.h-topo .lead{font-size:1.2rem}
+.mesas{display:grid;grid-template-columns:1fr 1fr;gap:24px}.mesas figure{margin:0}.mesas img{width:100%;aspect-ratio:1100/1025;object-fit:cover;border-radius:20px}
+.mesas figure:first-child img{object-position:62% 50%}.mesas figure:last-child img{object-position:50% 50%}
+.mesas figcaption{margin-top:14px;color:var(--muted)}.mesas figcaption b{font:500 1.35rem Georgia,serif;color:var(--navy);margin-right:8px}
+.tempo{list-style:none;margin:0;padding:0}.tempo li{display:grid;grid-template-columns:270px 1fr;gap:48px;padding:52px 0;border-top:1px solid var(--line);align-items:start}
+.tempo li:first-child{border-top:0;padding-top:0}.tempo li:last-child{padding-bottom:0}.tempo .com-foto{grid-template-columns:270px 1fr 420px;align-items:center}
+.quando{font:500 2.1rem/1.1 Georgia,serif;color:var(--copper)}.tempo .ano,.tempo li:first-child .quando{font-size:5rem;letter-spacing:-.04em}
+.tempo h2{font-size:clamp(1.6rem,2.4vw,2.1rem);margin-bottom:14px}.tempo p{margin:0;max-width:620px;color:var(--muted);font-size:1.08rem}.tempo .nome{margin-top:20px;color:var(--text)}
+.tempo img{width:100%;aspect-ratio:1100/1025;object-fit:cover;border-radius:20px}
+.zap.espera{visibility:hidden}
+.h-fecho{display:grid;grid-template-columns:1.4fr 1fr;gap:48px;align-items:center}.frase{margin:0;font:clamp(1.6rem,2.6vw,2.3rem)/1.3 Georgia,serif}
+@media(max-width:1000px){.tempo .com-foto{grid-template-columns:200px 1fr 240px;gap:28px}.tempo li{grid-template-columns:200px 1fr;gap:28px}.quando{font-size:1.7rem}.tempo .ano,.tempo li:first-child .quando{font-size:3.8rem}.h-fecho{grid-template-columns:1fr;gap:28px}}
+@media(max-width:700px){.h-topo{padding:38px 0 50px}.mesas,.tempo li,.tempo .com-foto{grid-template-columns:1fr;gap:16px}.mesas{gap:26px}.tempo li{padding:36px 0}.tempo img{max-width:none;margin-top:8px}.h-fecho .btn{width:100%}}
