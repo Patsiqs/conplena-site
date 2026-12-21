@@ -18,3 +18,6 @@
 /* Capa sem imagem */
 .capa:has(.capa-so){padding:88px 0 96px}.capa-so h1{font-size:clamp(2.6rem,6vw,5rem);max-width:940px}.capa-so .lead{font-size:1.2rem}
 @media(max-width:700px){.capa:has(.capa-so){padding:48px 0 60px}}
+
+.dif{padding:80px 0 96px}.dif .section-head{margin-bottom:36px}.dif .feature-card{background:var(--paper)}.dif .feature-card h3{font-size:1.15rem}
+@media(max-width:700px){.dif{padding:56px 0 64px}}
