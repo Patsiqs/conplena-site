@@ -14,3 +14,7 @@
 @media(max-width:920px){.capa-grid,.quem{grid-template-columns:1fr;gap:36px}.quem-foto{max-width:640px}.motivos{grid-template-columns:1fr 1fr}}
 @media(max-width:700px){.capa{padding:34px 0 48px}.capa-grid{gap:28px}.capa .btn,.quem .btn{width:100%}.motivos{grid-template-columns:1fr;gap:24px}.pai{grid-template-columns:130px 1fr}.app-menor .fluxo-panel{padding:28px 22px}.app-menor .phone-secondary{left:3%;width:135px}.app-menor .phone-main{right:3%;width:165px}.app-menor .fluxo-phones{min-height:340px}}
 @media(max-width:920px){.inicio .zap.espera{visibility:hidden}}
+
+/* Capa sem imagem */
+.capa:has(.capa-so){padding:88px 0 96px}.capa-so h1{font-size:clamp(2.6rem,6vw,5rem);max-width:940px}.capa-so .lead{font-size:1.2rem}
+@media(max-width:700px){.capa:has(.capa-so){padding:48px 0 60px}}
