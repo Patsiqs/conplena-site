@@ -314,8 +314,9 @@
     var alvo = r.emp ? "ter " + reais(r.lucroM) + " de lucro" : "ganhar " + reais(r.lucroM);
     if (c <= 0.004) return "<p class=\"cp-nota cp-ruim\">Com esse preço, cada venda não paga nem os próprios custos. Não existe quantidade que feche a conta.</p>";
     var n0 = r.fixasM / c, n1 = (r.fixasM + r.lucroM) / c, html = "";
-    html += linhaMeta("Para pagar as contas do mês", inteiro(n0), qtd(n0) === 1 ? u[0] : u[1], reais(qtd(n0) * preco));
-    html += linhaMeta("Para " + alvo, inteiro(n1), qtd(n1) === 1 ? u[0] : u[1], reais(qtd(n1) * preco));
+    // A meta principal é o faturamento; a quantidade vale se a pessoa vendesse só este item
+    html += linhaMeta("Para pagar as contas do mês", reais(n0 * preco), "", "cerca de " + inteiro(n0) + " " + (qtd(n0) === 1 ? u[0] : u[1]) + "*");
+    html += linhaMeta("Para " + alvo, reais(n1 * preco), "", "cerca de " + inteiro(n1) + " " + (qtd(n1) === 1 ? u[0] : u[1]) + "*");
     if (r.cap === null) {
       if (r.fat > 0) {
         var hoje = r.fat / preco;
@@ -323,26 +324,26 @@
           (hoje + 1e-9 >= n1 ? "<b class=\"cp-bom\">Dá para chegar ao que você quer.</b>" : "<b class=\"cp-ruim\">Faltam cerca de " + inteiro(n1 - hoje) + " " + u[1] + " por mês.</b>") + "</p>";
       }
     } else {
-      html += linhaMeta("O que o seu horário permite", "cerca de " + inteiro(r.cap), qtd(r.cap) === 1 ? u[0] : u[1], "");
+      html += linhaMeta("O que o seu horário permite", reais(r.cap * preco), "", "cerca de " + inteiro(r.cap) + " " + (qtd(r.cap) === 1 ? u[0] : u[1]) + "*");
       if (n1 > r.cap + 0.01) html += capacidade();
       else html += "<p class=\"cp-nota\">Com o preço sugerido, o seu horário cheio leva ao que você quer. Cada " + u[0] + " a menos reduz o seu " + ganhoTxt(r) + ".</p>";
     }
-    return html;
+    return html + notaSo(u);
   }
   // Produto: o lucro já está em cada unidade. A meta mostra o ponto de equilíbrio e o resultado com o faturamento de hoje.
   function metaUnidade(r, preco, c) {
     var u = r.unidade, pal = r.emp ? "lucro" : "ganho", html = "";
     if (c <= 0.004) return "<p class=\"cp-nota cp-ruim\">Com esse preço, cada venda não paga nem os próprios custos. Não existe quantidade que feche a conta.</p>";
     var n0 = r.fixasM / c;
-    html += linhaMeta("Para pagar as contas do mês", inteiro(n0), qtd(n0) === 1 ? u[0] : u[1], reais(qtd(n0) * preco));
+    html += linhaMeta("Para pagar as contas do mês", reais(n0 * preco), "", "cerca de " + inteiro(n0) + " " + (qtd(n0) === 1 ? u[0] : u[1]) + "*");
     if (r.fat > 0) {
       var hoje = r.fat / preco, res = hoje * c - r.fixasM;
-      html += linhaMeta("Com o faturamento de hoje", "cerca de " + inteiro(hoje), u[1], reais(r.fat));
+      html += linhaMeta("Com o faturamento de hoje", reais(r.fat), "", "cerca de " + inteiro(hoje) + " " + u[1] + "*");
       html += "<p class=\"cp-nota\">" + (res > 0.004 ? "Vendendo isso por mês nesse preço, sobram cerca de <b class=\"cp-bom\">" + reais(res) + "</b> de " + pal + " por mês." :
         "<b class=\"cp-ruim\">Vendendo isso por mês nesse preço, as contas não fecham: faltam cerca de " + reais(-res) + ".</b>") +
         " Cada " + u[0] + " a mais vendida acrescenta " + reais(c) + " ao seu " + pal + ", depois de pagar custos, impostos e taxas.</p>";
     }
-    return html;
+    return html + notaSo(u);
   }
   // Quais impostos estão no preço
   function impostosHtml(r) {
@@ -376,6 +377,9 @@
     var html = linhas.length ? "<ul class=\"cp-partes\">" + linhas.map(function (l) { return "<li><i style=\"background:" + CORES[5] + "\"></i><span>" + l[0] + "</span><span>" + reais(l[1]) + "</span><em>" + pct(l[1] / r.preco) + "</em></li>"; }).join("") + "</ul>" : "";
     if (linhas.length > 1) html += "<p class=\"cp-dica\">Total em cada " + un + ": " + reais(linhas.reduce(function (s, l) { return s + l[1]; }, 0)) + ".</p>";
     return html + notas.map(function (t) { return "<p class=\"cp-nota\">" + t + "</p>"; }).join("");
+  }
+  function notaSo(u) {
+    return "<p class=\"cp-dica\">* Quantidade como se você vendesse só " + (u[0] === "hora" ? "horas" : "este " + ({ "porção": "prato", unidade: "produto" }[u[0]] || u[0])) + " a esse preço. Se você vende outros itens, vale o faturamento.</p>";
   }
   function capacidade() {
     return "<p class=\"cp-aviso-cap\"><b>Com esse preço, o seu horário não chega ao que você quer.</b> Para chegar lá, você pode: aumentar o preço; aumentar o tempo de atendimento, com mais horas ou mais dias; ou aumentar a equipe.</p>";
@@ -494,11 +498,11 @@
       var c = r.contrib(atual), txt = "Cobrando " + reais(atual) + ", " + frasePreco(atual, r);
       if (c > 0.004 && unitario()) {
         var n0a = r.fixasM / c;
-        txt += " Com esse preço, você precisa vender <b>" + inteiro(n0a) + " " + r.unidade[1] + " por mês</b> só para pagar as contas." +
+        txt += " Com esse preço, você precisa faturar <b>" + reais(n0a * atual) + " por mês</b> só para pagar as contas (cerca de " + inteiro(n0a) + " " + r.unidade[1] + ", se vendesse só este item)." +
           (r.fat > 0 ? " Com o faturamento de hoje, " + (r.fat / atual * c - r.fixasM >= 0 ? "sobram cerca de " + reais(r.fat / atual * c - r.fixasM) + " por mês." : "faltam cerca de " + reais(r.fixasM - r.fat / atual * c) + " por mês.") : "");
       } else if (c > 0.004) {
         var n1 = (r.fixasM + r.lucroM) / c;
-        txt += " Com esse preço, você precisa de <b>" + inteiro(n1) + " " + r.unidade[1] + " por mês</b> para " + (r.emp ? "ter o lucro" : "ganhar o") + " que quer.";
+        txt += " Com esse preço, você precisa faturar <b>" + reais(n1 * atual) + " por mês</b> para " + (r.emp ? "ter o lucro" : "ganhar o") + " que quer (cerca de " + inteiro(n1) + " " + r.unidade[1] + ").";
         if (r.cap !== null && n1 > r.cap + 0.01) txt += " <b class=\"cp-ruim\">Isso passa do que o seu horário permite (cerca de " + inteiro(r.cap) + ").</b> Para chegar lá: aumente o preço, o tempo de atendimento ou a equipe.";
       }
       $("r-atual").innerHTML = txt;
@@ -672,6 +676,7 @@
     }
     if (navigator.clipboard) navigator.clipboard.writeText(resumo).then(function () { aviso("Resumo copiado"); }, antigo); else antigo();
   });
+  $("mix-whats").href = "https://wa.me/" + WHATS + "?text=" + encodeURIComponent("Olá! Usei a calculadora de precificação e vendo mais de um produto ou serviço. Quero saber mais sobre a consultoria para calcular o meu mix.");
   $("sh-wa").href = "https://wa.me/?text=" + encodeURIComponent(TXT_CALC + " " + URL_CALC);
   $("sh-fb").href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(URL_CALC);
   $("sh-li").href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(URL_CALC);
