@@ -87,3 +87,30 @@
 #cp-sh-res{width:100%;margin-bottom:10px}
 .cp-olho{margin:0 0 10px!important;font:600 13px/1.2 "Work Sans",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--cp-cobre)}
 .cp-vantagens{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;max-width:62ch}.cp-vantagens li{position:relative;padding-left:28px;font-size:16px}.cp-vantagens li::before{content:"";position:absolute;left:4px;top:.45em;width:12px;height:7px;border-left:2px solid var(--cp-cobre);border-bottom:2px solid var(--cp-cobre);transform:rotate(-45deg)}
+/* ===== Ordem nova: formulário em passos e resultado embaixo ===== */
+.cp-form{max-width:900px;margin-top:26px}
+.cp-form legend{display:flex;align-items:center;gap:12px}
+.cp-num{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;border-radius:50%;background:var(--cp-tinta);color:#fff;font:600 15px/1 "Work Sans",Arial,sans-serif}
+.cp-opc{font-weight:400;color:var(--cp-suave);font-size:16px;margin-left:6px}
+.cp-passo1 .cp-abas{margin-top:4px;clear:both}
+.cp-passo1 .cp-sub{margin:12px 0 18px!important}
+.cp-subtitulo{font:600 16px/1.3 "Work Sans",Arial,sans-serif;margin:8px 0 12px!important;padding-top:4px;color:var(--cp-cobre)}
+.cp-ver{max-width:360px;margin:8px 0 0}
+.cp-resultado{position:static!important;margin-top:44px;padding-top:34px;border:0!important;border-top:1px solid var(--cp-linha)!important;border-radius:0!important;background:none!important;overflow:visible!important;outline:none}
+.cp-res-tit{font:500 clamp(1.8rem,3.4vw,2.4rem)/1.1 Fraunces,Georgia,serif!important;margin:0 0 22px!important}
+.cp-resultado>.cp-erro{background:#fff;border:1px solid var(--cp-linha);border-top:6px solid var(--cp-alerta);border-radius:18px;max-width:900px}
+.cp-res-grade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.cp-res-col{display:grid;gap:24px;min-width:0}
+.cp-cartao{background:#fff;border:1px solid var(--cp-linha);border-radius:22px;overflow:hidden}
+.cp-bloco{background:#fff;border:1px solid var(--cp-linha);border-radius:22px;padding:22px 24px}
+.cp-bloco h3{margin:0 0 12px!important;font-size:17px}
+.cp-bloco .cp-acoes{margin-top:0}
+.cp-meta-linha{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid #eee5da;font-size:15px}
+.cp-meta-linha b{font:500 20px/1.1 Fraunces,Georgia,serif;white-space:nowrap}
+.cp-meta-linha em{font-style:normal;color:var(--cp-suave);white-space:nowrap;min-width:92px;text-align:right}
+#cp-meta .cp-nota{margin-top:12px!important}
+.cp-aviso-cap{margin-top:14px!important;padding:14px 16px;border-radius:12px;background:#fbeeee;border:1px solid #e3b9bd;color:#5c1f26;font-size:15px;line-height:1.5}
+.cp-mini{display:none!important}
+@media(max-width:960px){.cp-res-grade{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.cp-bloco{padding:18px}.cp-meta-linha{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}.cp-meta-linha span{grid-column:1/-1}.cp-meta-linha em{min-width:0;align-self:baseline}.cp-meta-linha em:empty{display:none}.cp-num{width:28px;height:28px}.cp-form legend{font-size:18px}}
+#cp-imp .cp-nota{margin-top:10px!important}#cp-imp .cp-partes{margin-top:4px}
