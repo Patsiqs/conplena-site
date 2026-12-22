@@ -262,7 +262,8 @@
     $("lb-market").textContent = modo === "alimento" ? "Comissão do aplicativo de entrega" : "Comissão do marketplace";
     var h = n("s-pessoas") * n("s-dias") * n("s-horas") * $("s-aprov").value / 100;
     $("s-aprov-valor").textContent = $("s-aprov").value + "%";
-    $("s-aprov-dica").textContent = (isNaN(h) ? "" : "São " + h.toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + " horas por mês. ") + "O resto vai para orçamento, deslocamento e administração.";
+    var ht = n("s-pessoas") * n("s-dias") * n("s-horas");
+    $("s-aprov-dica").innerHTML = isNaN(h) || ht <= 0 ? "" : "Na sua conta: <b>" + h.toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + " horas por mês</b> atendendo clientes e " + (ht - h).toLocaleString("pt-BR", { maximumFractionDigits: 0 }) + " horas para o resto. O preço é calculado só sobre as horas de atendimento.";
 
     var r = calcular(), res = $("imposto-resumo");
     $("erro").hidden = !r.erro; $("ok").hidden = !!r.erro;
