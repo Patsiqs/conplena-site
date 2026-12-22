@@ -355,3 +355,5 @@ h3{font-size:1.3rem;letter-spacing:-.01em}
 /* Início no menu do computador (no celular ele fica dentro do ☰) */
 .ini{margin-left:auto;font-size:.95rem;color:var(--navy);white-space:nowrap}.ini:hover{color:var(--copper)}.ini+.abre{margin-left:0}.header-inner{gap:20px}.nav{gap:22px}
 @media(max-width:1000px){.ini{display:none}.ini+.abre{margin-left:auto}.site-header .header-inner{gap:8px}.nav{gap:0}}
+.brand{flex:none}
+@media(min-width:1001px) and (max-width:1240px){.site-header .header-inner{gap:14px}.nav{gap:14px;font-size:.86rem}.ini{font-size:.86rem}.abre{padding-left:10px;padding-right:10px}.brand img{width:168px}.nav .btn{padding-left:14px;padding-right:14px}}
